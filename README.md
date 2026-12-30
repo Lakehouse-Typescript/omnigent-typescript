@@ -2,7 +2,7 @@
 
 Run a conversation locally, pause a tool call for review, and continue it after a restart. Switch models or fork the transcript for a second opinion. The package also includes a typed client for an existing [Omnigent server](https://github.com/omnigent-ai/omnigent).
 
-Node.js 22.15+ · [Guide](GUIDE.md) · [API and compatibility](FEATURES.md) · [Apache 2.0](LICENSE)
+Node.js 22.15+ · [Quick start](#try-it-offline) · [CLI](#command-line) · [Guide](https://github.com/Lakehouse-Typescript/omnigent-typescript/blob/main/GUIDE.md) · [API and compatibility](https://github.com/Lakehouse-Typescript/omnigent-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 ## Try it offline
 
@@ -66,3 +66,9 @@ for await (const session of client.sessions.iterate({ limit: 20 })) {
 ```
 
 See the [guide](GUIDE.md) to use the CLI across restarts, set limits, connect another model, and handle live approvals. The [API reference](FEATURES.md) lists the supported pieces of the upstream protocol and the checks you can run locally.
+
+## Command line
+
+After `npm run build`, use `node dist/cli.js --help` for options or `node dist/cli.js --version` to check the version. The installed command is `omnigent-typescript`.
+
+Run `node dist/cli.js demo` to repeat the inventory lookup from the built CLI. Use `history` to read a saved session and `fork` to explore a second outcome from that point.

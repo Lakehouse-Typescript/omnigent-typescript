@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from 'node:module';
 import { mkdir, readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -18,12 +19,14 @@ import { OmnigentClient, failure, type ServerEvent } from './remote/index.js';
 
 const help = `omnigent-typescript   Run and inspect sessions
 
-  demo                                      Offline inventory lookup
+Usage: omnigent-typescript COMMAND [arguments] [options]
+
+  demo                                       Offline inventory lookup
   run <message> --model NAME                 Start a local session
   resume <id> <message>                      Continue a saved conversation
   approve|deny <id> <approval-id>            Resolve one pending call
   list | show <id> | history <id>            Inspect saved sessions
-  artifacts <id>                          List published file receipts
+  artifacts <id>                             List published file receipts
   events <id> [--after N] [--follow]         Replay events as JSON lines
   fork <id> [--title TEXT]                   Start a branch
   switch <id> --harness NAME [--model NAME]  Change the next turn's harness
@@ -45,7 +48,11 @@ const help = `omnigent-typescript   Run and inspect sessions
   --timeout MS        Deadline in milliseconds
   --stream            Print turn events as JSON lines
   --json              Print a structured turn result
-  --help              Show this page`;
+  -h, --help          Show this page
+  --version           Print the package version
+
+Example:
+  omnigent-typescript demo`;
 
 const flags = {
   database: { type: 'string' },
@@ -311,6 +318,11 @@ async function remote([command, key, ...args]: string[], flags: Flags, signal: A
 }
 
 async function main() {
+  if (process.argv.length === 3 && process.argv[2] === '--version') {
+    const { version } = createRequire(import.meta.url)('../package.json') as { version: string };
+    console.log(version);
+    return;
+  }
   const {
     values,
     positionals: [command, ...args],
@@ -339,5 +351,8 @@ async function main() {
 }
 main().catch((error: unknown) => {
   console.error(error instanceof Error ? error.message : String(error));
+  if (error instanceof Error && 'code' in error && error.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') {
+    console.error('Run omnigent-typescript --help for usage.');
+  }
   process.exitCode = error instanceof Error && error.name === 'AbortError' ? 130 : 1;
 });
