@@ -1,0 +1,12 @@
+spec_version: 1
+name: Warehouse
+executor:
+  type: omnigent
+  config:
+    harness: warehouse
+prompt: Report the number of units available.
+local:
+  tools: [inventory]
+  limits:
+    maxSteps: 3
+    maxCalls: 1

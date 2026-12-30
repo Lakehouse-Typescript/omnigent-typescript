@@ -1,0 +1,3 @@
+Omnigent TypeScript is an independent implementation of selected Omnigent conventions and session APIs.
+The reference implementation is available at https://github.com/omnigent-ai/omnigent.
+Omnigent is developed by Databricks, Inc. and contributors.

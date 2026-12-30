@@ -1,0 +1,73 @@
+{
+  "name": "omnigent-typescript",
+  "version": "0.1.0",
+  "description": "Run durable local sessions with interchangeable model harnesses and work with Omnigent servers over HTTP and SSE.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./local": {
+      "types": "./dist/local/index.d.ts",
+      "default": "./dist/local/index.js"
+    },
+    "./client": {
+      "types": "./dist/remote/index.d.ts",
+      "default": "./dist/remote/index.js"
+    },
+    "./errors": {
+      "types": "./dist/errors.d.ts",
+      "default": "./dist/errors.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "omnigent-typescript": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "GUIDE.md",
+    "FEATURES.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "npm run build && node examples/inventory.mjs",
+    "test:models": "npm run build && node scripts/models.mjs",
+    "test:reference": "npm run build && node scripts/reference.mjs",
+    "test:package": "node scripts/package.mjs",
+    "prepack": "npm run build",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --deny-warnings --format unix",
+    "format": "prettier --write src scripts test examples package.json tsconfig*.json",
+    "format:check": "prettier --check src scripts test examples package.json tsconfig*.json",
+    "test:coverage": "npm run build && node --experimental-test-coverage --test-coverage-include=\"dist/**/*.js\" --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "ajv": ">=8.12",
+    "yaml": ">=2.7"
+  },
+  "devDependencies": {
+    "@types/node": ">=22.15",
+    "oxlint": ">=1.95",
+    "prettier": ">=3.5",
+    "typescript": ">=5.9"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 108,
+    "trailingComma": "all"
+  }
+}

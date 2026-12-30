@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.local/
+*.tgz
+*.tsbuildinfo
+.env*
+
+*.sqlite*
