@@ -2,6 +2,14 @@
   "name": "omnigent-typescript",
   "version": "0.1.0",
   "description": "Run durable local sessions with interchangeable model harnesses and work with Omnigent servers over HTTP and SSE.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/omnigent-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/omnigent-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/omnigent-typescript/issues"
+  },
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
