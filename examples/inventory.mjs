@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';

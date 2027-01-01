@@ -1,5 +1,9 @@
 # Working with sessions
 
+[Project overview](README.md) · [Quick start](README.md#try-it-offline) · [CLI](README.md#command-line) · [Features](FEATURES.md)
+
+[Review a tool call across processes](#review-a-tool-call-across-processes) · [Register a tool](#register-a-tool) · [Record a published table](#record-a-published-table) · [Stream model output](#stream-model-output) · [Drive a remote session](#drive-a-remote-session)
+
 ## Review a tool call across processes
 
 Run `npm ci` and `npm run build` in the project root. The CLI uses a private SQLite file at `~/.omnigent-typescript/sessions.sqlite`. Add `--database ./example.sqlite` to each command to choose a separate file.

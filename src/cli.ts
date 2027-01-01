@@ -49,7 +49,7 @@ Usage: omnigent-typescript COMMAND [arguments] [options]
   --stream            Print turn events as JSON lines
   --json              Print a structured turn result
   -h, --help          Show this page
-  --version           Print the package version
+  --version           Print the installed version
 
 Example:
   omnigent-typescript demo`;

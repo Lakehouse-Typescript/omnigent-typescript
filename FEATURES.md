@@ -1,5 +1,9 @@
 # API and compatibility
 
+[Project overview](README.md) · [Quick start](README.md#try-it-offline) · [CLI](README.md#command-line) · [Guide](GUIDE.md)
+
+[Entry points](#entry-points) · [Local runtime](#local-runtime) · [Server client](#server-client) · [Local verification](#local-verification)
+
 Omnigent TypeScript is an independent Node.js implementation. The local runtime owns its own SQLite data and executes trusted application callbacks. The remote client targets the [Omnigent session API](https://github.com/omnigent-ai/omnigent/blob/0aac9e4849c6a278275a983695f4042fc4dfa9ff/openapi.json) and the [Python client’s session protocol](https://github.com/omnigent-ai/omnigent/tree/0aac9e4849c6a278275a983695f4042fc4dfa9ff/sdks/python-client). The upstream deployment supplies its own execution environment, identity, permissions and collaboration interface.
 
 ## Entry points
